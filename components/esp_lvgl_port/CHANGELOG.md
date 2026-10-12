@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.9.3
+
+### Fixes
+
+- Touch: a failed touch read no longer aborts the application (LVGL 9), it is reported as released - https://github.com/espressif/esp-bsp/issues/836
+
 ## 2.9.2
 
 ### Fixes
