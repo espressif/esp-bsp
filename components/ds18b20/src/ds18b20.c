@@ -44,6 +44,21 @@ typedef struct ds18b20_device_t {
     int strong_pullup_active_level;
 } ds18b20_device_t;
 
+static esp_err_t ds18b20_setup_strong_pullup(int gpio_num, int active_level) {
+    gpio_config_t pullup_gpio_conf = {
+        .intr_type = GPIO_INTR_DISABLE,
+        .mode = GPIO_MODE_OUTPUT,
+        .pin_bit_mask = 1 << gpio_num,
+        .pull_down_en = GPIO_PULLDOWN_DISABLE,
+        .pull_up_en = GPIO_PULLUP_DISABLE,
+    };
+
+    ESP_RETURN_ON_ERROR(gpio_config(&pullup_gpio_conf), TAG, "failed to configure gpio");
+    ESP_RETURN_ON_ERROR(gpio_set_level(gpio_num, !active_level), TAG, "failed to set gpio level");
+
+    return ESP_OK;
+}
+
 esp_err_t ds18b20_new_device_from_enumeration(onewire_device_t *device, const ds18b20_config_t *config,
         ds18b20_device_handle_t *ret_ds18b20)
 {
@@ -56,15 +71,11 @@ esp_err_t ds18b20_new_device_from_enumeration(onewire_device_t *device, const ds
     }
 
     if (config->strong_pullup_gpio_num != 0 && config->strong_pullup_gpio_num != GPIO_NUM_NC) {
-        gpio_config_t pullup_gpio_conf = {
-            .intr_type = GPIO_INTR_DISABLE,
-            .mode = GPIO_MODE_OUTPUT,
-            .pin_bit_mask = 1 << config->strong_pullup_gpio_num,
-            .pull_down_en = GPIO_PULLDOWN_DISABLE,
-            .pull_up_en = GPIO_PULLUP_DISABLE,
-        };
-        ESP_RETURN_ON_ERROR(gpio_config(&pullup_gpio_conf), TAG, "failed to configure strong-pullup gpio");
-        gpio_set_level(config->strong_pullup_gpio_num, !config->strong_pullup_active_level);
+        ESP_RETURN_ON_ERROR(
+            ds18b20_setup_strong_pullup(config->strong_pullup_gpio_num, config->strong_pullup_active_level),
+            TAG,
+            "failed to configure bus strong pullup"
+        );
     }
 
     ds18b20 = calloc(1, sizeof(ds18b20_device_t));
@@ -85,12 +96,22 @@ esp_err_t ds18b20_new_device_from_bus(onewire_bus_handle_t bus, const ds18b20_co
     ds18b20_device_t *ds18b20 = NULL;
     ESP_RETURN_ON_FALSE(bus && config && ret_ds18b20, ESP_ERR_INVALID_ARG, TAG, "invalid argument");
 
+    if (config->strong_pullup_gpio_num != 0 && config->strong_pullup_gpio_num != GPIO_NUM_NC) {
+        ESP_RETURN_ON_ERROR(
+            ds18b20_setup_strong_pullup(config->strong_pullup_gpio_num, config->strong_pullup_active_level),
+            TAG,
+            "failed to configure bus strong pullup"
+        );
+    }
+
     ds18b20 = calloc(1, sizeof(ds18b20_device_t));
     ESP_RETURN_ON_FALSE(ds18b20, ESP_ERR_NO_MEM, TAG, "no mem for ds18b20");
     ds18b20->bus = bus;
     ds18b20->resolution = DS18B20_RESOLUTION_12B; // DS18B20 default resolution is 12 bits
     // we don't know the device address because there is no enumeration
     ds18b20->addr = 0;
+    ds18b20->strong_pullup_gpio_num = config->strong_pullup_gpio_num;
+    ds18b20->strong_pullup_active_level = config->strong_pullup_active_level;
 
     *ret_ds18b20 = ds18b20;
     return ESP_OK;
