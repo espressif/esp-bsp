@@ -1,5 +1,5 @@
 /*
- * SPDX-FileCopyrightText: 2024-2025 Espressif Systems (Shanghai) CO LTD
+ * SPDX-FileCopyrightText: 2024-2026 Espressif Systems (Shanghai) CO LTD
  *
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -41,12 +41,22 @@
 /* LCD display color space */
 #define BSP_LCD_COLOR_SPACE         (LCD_RGB_ELEMENT_ORDER_RGB)
 
+/**
+ * @brief LCD display resolution configuration.
+ *
+ * - CONFIG_BSP_LCD_TYPE_1024_600 (default):
+ *   - BSP_LCD_H_RES: 1024
+ *   - BSP_LCD_V_RES: 600
+ * - CONFIG_BSP_LCD_TYPE_1280_800:
+ *   - BSP_LCD_H_RES: 800
+ *   - BSP_LCD_V_RES: 1280
+ */
 #if CONFIG_BSP_LCD_TYPE_1024_600
 /* LCD display definition 1024x600 */
 #define BSP_LCD_H_RES              (1024)
 #define BSP_LCD_V_RES              (600)
 #else
-/* LCD display definition 1280x800 */
+/* LCD display definition 800x1280 */
 #define BSP_LCD_H_RES              (800)
 #define BSP_LCD_V_RES              (1280)
 #endif
