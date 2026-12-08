@@ -898,21 +898,21 @@ Below are some of the most relevant predefined constants:
 
 | Type | Name |
 | ---: | :--- |
-| define  | [**BSP\_LCD\_BACKLIGHT**](#define-bsp_lcd_backlight)  (GPIO\_NUM\_23)<br> |
+| define  | [**BSP\_LCD\_BACKLIGHT**](#define-bsp_lcd_backlight)  (GPIO\_NUM\_26)<br>_LCD backlight and reset GPIO configuration._ |
 | define  | [**BSP\_LCD\_BIGENDIAN**](#define-bsp_lcd_bigendian)  (0)<br> |
 | define  | [**BSP\_LCD\_BITS\_PER\_PIXEL**](#define-bsp_lcd_bits_per_pixel)  (16)<br> |
 | define  | [**BSP\_LCD\_COLOR\_FORMAT**](#define-bsp_lcd_color_format)  (ESP\_LCD\_COLOR\_FORMAT\_RGB565)<br> |
 | define  | [**BSP\_LCD\_COLOR\_SPACE**](#define-bsp_lcd_color_space)  (LCD\_RGB\_ELEMENT\_ORDER\_RGB)<br> |
 | define  | [**BSP\_LCD\_DRAW\_BUFF\_DOUBLE**](#define-bsp_lcd_draw_buff_double)  (0)<br> |
-| define  | [**BSP\_LCD\_DRAW\_BUFF\_SIZE**](#define-bsp_lcd_draw_buff_size)  (BSP\_LCD\_H\_RES \* 50)<br> |
-| define  | [**BSP\_LCD\_H\_RES**](#define-bsp_lcd_h_res)  (800)<br> |
+| define  | [**BSP\_LCD\_DRAW\_BUFF\_SIZE**](#define-bsp_lcd_draw_buff_size)  ([**BSP\_LCD\_H\_RES**](#define-bsp_lcd_h_res) \* 50)<br> |
+| define  | [**BSP\_LCD\_H\_RES**](#define-bsp_lcd_h_res)  (1024)<br>_LCD display resolution configuration._ |
 | define  | [**BSP\_LCD\_MIPI\_DSI\_LANE\_BITRATE\_MBPS**](#define-bsp_lcd_mipi_dsi_lane_bitrate_mbps)  (1000)<br> |
 | define  | [**BSP\_LCD\_MIPI\_DSI\_LANE\_NUM**](#define-bsp_lcd_mipi_dsi_lane_num)  (2)<br> |
 | define  | [**BSP\_LCD\_PIXEL\_CLOCK\_MHZ**](#define-bsp_lcd_pixel_clock_mhz)  (80)<br> |
-| define  | [**BSP\_LCD\_RST**](#define-bsp_lcd_rst)  (GPIO\_NUM\_NC)<br> |
+| define  | [**BSP\_LCD\_RST**](#define-bsp_lcd_rst)  (GPIO\_NUM\_27)<br> |
 | define  | [**BSP\_LCD\_TOUCH\_INT**](#define-bsp_lcd_touch_int)  (GPIO\_NUM\_NC)<br> |
 | define  | [**BSP\_LCD\_TOUCH\_RST**](#define-bsp_lcd_touch_rst)  (GPIO\_NUM\_NC)<br> |
-| define  | [**BSP\_LCD\_V\_RES**](#define-bsp_lcd_v_res)  (1280)<br> |
+| define  | [**BSP\_LCD\_V\_RES**](#define-bsp_lcd_v_res)  (600)<br> |
 | define  | [**BSP\_MIPI\_DSI\_PHY\_PWR\_LDO\_CHAN**](#define-bsp_mipi_dsi_phy_pwr_ldo_chan)  (3)<br> |
 | define  | [**BSP\_MIPI\_DSI\_PHY\_PWR\_LDO\_VOLTAGE\_MV**](#define-bsp_mipi_dsi_phy_pwr_ldo_voltage_mv)  (2500)<br> |
 | define  | [**ESP\_LCD\_COLOR\_FORMAT\_RGB565**](#define-esp_lcd_color_format_rgb565)  (1)<br> |

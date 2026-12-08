@@ -1,5 +1,5 @@
 /*
- * SPDX-FileCopyrightText: 2024-2025 Espressif Systems (Shanghai) CO LTD
+ * SPDX-FileCopyrightText: 2024-2026 Espressif Systems (Shanghai) CO LTD
  *
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -85,6 +85,16 @@
 /** @defgroup g04_display Display and Touch
  *  @brief Display BSP API
  *  @{
+ */
+/**
+ * @brief LCD backlight and reset GPIO configuration.
+ *
+ * - CONFIG_BSP_LCD_TYPE_1024_600 (default):
+ *   - BSP_LCD_BACKLIGHT: GPIO_NUM_26
+ *   - BSP_LCD_RST: GPIO_NUM_27
+ * - CONFIG_BSP_LCD_TYPE_1280_800 / CONFIG_BSP_LCD_TYPE_HDMI:
+ *   - BSP_LCD_BACKLIGHT: GPIO_NUM_23
+ *   - BSP_LCD_RST: GPIO_NUM_NC
  */
 #if CONFIG_BSP_LCD_TYPE_1024_600
 #define BSP_LCD_BACKLIGHT     (GPIO_NUM_26)

@@ -25,17 +25,24 @@ ESP32-P4-Function-EV-Board is a multimedia development board based on the ESP32-
 |    V1.2    |      ^2     |
 |    [V1.4](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32p4/esp32-p4-function-ev-board/user_guide_v1.4.html)    |      ^3     |
 |    [V1.5](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32p4/esp32-p4-function-ev-board/user_guide.html)    |      ^3     |
+|    [V1.6](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32p4/esp32-p4x-function-ev-board/user_guide.html)    |      ^3     |
 
 > [!NOTE]
-> For using boards with ESP32-P4 ECO5 (Board v1.5), change `CONFIG_ESP32P4_SELECTS_REV_LESS_V3=n` in `menuconfig`.
+> This BSP covers both **ESP32-P4-Function-EV-Board** (HW v1.0–v1.5.2, chip revision v1.x, now EOL) and **ESP32-P4X-Function-EV-Board** (HW v1.6, chip revision v3.x).
+>
+> ESP-IDF treats ESP32-P4 chip revisions `< v3.0` and `>= v3.0` as mutually exclusive. In `menuconfig`, set `CONFIG_ESP32P4_SELECTS_REV_LESS_V3` as follows:
+> - `n` (default in current ESP-IDF): chip revision v3.x (ESP32-P4X-Function-EV-Board)
+> - `y`: chip revision v0.x / v1.x (ESP32-P4-Function-EV-Board)
+>
+> To identify the chip revision, see [ESP32-P4 Series SoC Errata > Chip Revision Identification](https://docs.espressif.com/projects/esp-chip-errata/en/latest/esp32p4/01-chip-identification/index.html).
 
 ## Configuration
 
 Configuration in `menuconfig`.
 
 Selection LCD display `Board Support Package(ESP32-P4) --> Display --> Select LCD type`
-- LCD 1280x800 - ili9881c (default)
-- LCD 1024x600 - ek79007
+- LCD 1280x800 - ili9881c
+- LCD 1024x600 - ek79007 (default)
 - HDMI - lt8912b
     - 800x600@60HZ
     - 1280x720@60HZ
