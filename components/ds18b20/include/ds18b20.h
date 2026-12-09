@@ -22,6 +22,12 @@ typedef struct ds18b20_device_t *ds18b20_device_handle_t;
  * @brief DS18B20 configuration
  */
 typedef struct {
+        // `GPIO_NUM_0` is not suitable for this feature
+        // set to `GPIO_NUM_NC` or 0 to disable
+        int strong_pullup_gpio_num;
+        // for pullups activated by HIGH level set to 1
+        // for pullups activated by LOW level set to 0
+        int strong_pullup_active_level;
 } ds18b20_config_t;
 
 /**
