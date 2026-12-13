@@ -103,6 +103,11 @@ esp_err_t esp_lcd_new_panel_ili9341(const esp_lcd_panel_io_handle_t io,
 #endif
 
     switch (panel_dev_config->bits_per_pixel) {
+    case 12: // RGB444, COLMOD 0x53 is reserved in the datasheet, but accepted by many panels
+        ili9341->colmod_val = 0x53;
+        // 2 pixels are packed into 3 bytes, so draw_bitmap() areas must contain an even number of pixels
+        ili9341->fb_bits_per_pixel = 12;
+        break;
     case 16: // RGB565
         ili9341->colmod_val = 0x55;
         ili9341->fb_bits_per_pixel = 16;
@@ -297,6 +302,9 @@ static esp_err_t panel_ili9341_draw_bitmap(esp_lcd_panel_t *panel, int x_start, 
     ili9341_panel_t *ili9341 = __containerof(panel, ili9341_panel_t, base);
     assert((x_start < x_end) && (y_start < y_end) && "start position must be smaller than end position");
     esp_lcd_panel_io_handle_t io = ili9341->io;
+    size_t bits = (x_end - x_start) * (y_end - y_start) * ili9341->fb_bits_per_pixel;
+    ESP_RETURN_ON_FALSE((bits & 7) == 0, ESP_ERR_INVALID_ARG, TAG, "12 bpp requires an even number of pixels");
+    size_t len = bits >> 3;
 
     x_start += ili9341->x_gap;
     x_end += ili9341->x_gap;
@@ -317,7 +325,6 @@ static esp_err_t panel_ili9341_draw_bitmap(esp_lcd_panel_t *panel, int x_start, 
         (y_end - 1) & 0xFF,
     }, 4), TAG, "send command failed");
     // transfer frame buffer
-    size_t len = (x_end - x_start) * (y_end - y_start) * ili9341->fb_bits_per_pixel / 8;
     esp_lcd_panel_io_tx_color(io, LCD_CMD_RAMWR, color_data, len);
 
     return ESP_OK;

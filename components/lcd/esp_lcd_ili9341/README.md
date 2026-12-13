@@ -54,7 +54,7 @@ Alternatively, you can create `idf_component.yml`. More is in [Espressif's docum
     const esp_lcd_panel_dev_config_t panel_config = {
         .reset_gpio_num = EXAMPLE_PIN_NUM_LCD_RST,   // Set to -1 if not use
         .rgb_ele_order = LCD_RGB_ELEMENT_ORDER_RGB,  // RGB element order: R-G-B
-        .bits_per_pixel = 16,                        // Implemented by LCD command `3Ah` (16/18)
+        .bits_per_pixel = 16,                        // Implemented by LCD command `3Ah` (12/16/18)
         // .vendor_config = &vendor_config,          // Uncomment this line if use custom initialization commands
     };
     ESP_ERROR_CHECK(esp_lcd_new_panel_ili9341(io_handle, &panel_config, &panel_handle));
@@ -64,6 +64,10 @@ Alternatively, you can create `idf_component.yml`. More is in [Espressif's docum
 ```
 
 There is an example in ESP-IDF with this LCD controller. Please follow this [link](https://github.com/espressif/esp-idf/tree/master/examples/peripherals/lcd/spi_lcd_touch).
+
+## 12 bpp (RGB444)
+
+`bits_per_pixel = 12` selects COLMOD `0x53`, which packs 2 pixels into 3 bytes. It is not specified in the ILI9341 datasheet and is panel-dependent, so verify it on your display. Each `draw_bitmap()` area must contain an even number of pixels.
 
 ## Predefined init vendor commands
 
